@@ -1,0 +1,142 @@
+/* Layout measured against the ACL 2026 organization page at 1280px. */
+.committees-page {
+  color: #222831;
+  font-family: -apple-system, BlinkMacSystemFont, Roboto, "Segoe UI",
+    "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.committees-page .page-content {
+  /* Use the same content boundaries as Home and Calls. */
+  width: 100%;
+  max-width: var(--page-width);
+  min-height: 0;
+  margin: 0 auto;
+  padding: 55px var(--page-gutter) 80px;
+}
+
+.committees-page .page-content h1 {
+  margin: 0 0 17px;
+  font-size: 34.386px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+}
+
+.committees-page .page-content section {
+  margin: 0;
+}
+
+.committees-page .page-content h2 {
+  margin: 55px 0 13.75px;
+  padding: 0 0 13.75px;
+  border-bottom: 1px solid #cecfd1;
+  font-size: 27.5px;
+  font-weight: 700;
+  line-height: 33px;
+  letter-spacing: -0.5px;
+}
+
+.committee-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+.committee-member {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 15px;
+  min-width: 0;
+  padding-bottom: 5px;
+  text-align: left;
+}
+
+.committee-photo {
+  display: block;
+  width: 110px;
+  height: 110px;
+  padding: 5px;
+  border: 1px solid #cecfd1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* Keep extra headroom for these two portraits. */
+.committee-photo--lower {
+  object-position: center top;
+}
+
+/* Move Yo-Ling Chu’s portrait upward to keep the lower face in frame. */
+.committee-photo--yo-ling {
+  object-position: center 25%;
+}
+
+.committee-details {
+  min-width: 0;
+}
+
+.committee-member h3 {
+  margin: 10px 0;
+  font-size: 24.75px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.committee-member h3 span {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.committee-member p {
+  margin: 22px 0 16px 6.6px;
+  color: #222831;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+@media (max-width: 767px) {
+  .committees-page {
+    font-size: 18px;
+  }
+
+  .committees-page .page-content {
+    padding: 36px var(--page-gutter) 60px;
+  }
+
+  .committees-page .page-content h1 {
+    font-size: 28.13px;
+  }
+
+  .committees-page .page-content h2 {
+    margin-top: 45px;
+    padding-bottom: 11px;
+    font-size: 22.5px;
+    line-height: 27px;
+  }
+
+  .committee-member {
+    grid-template-columns: 90px minmax(0, 1fr);
+    column-gap: 15px;
+  }
+
+  .committee-photo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .committee-member h3 {
+    font-size: 20.25px;
+  }
+
+  .committee-member p {
+    margin: 18px 0 14px 5.4px;
+    font-size: 18px;
+    line-height: 1.2;
+  }
+}
+

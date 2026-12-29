@@ -1,0 +1,165 @@
+/* Calls uses the Home container width, with Contents in the right column. */
+.calls-layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+  align-items: start;
+  gap: var(--sidebar-gap);
+  width: 100%;
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 48px var(--page-gutter) 80px;
+}
+
+.calls-content {
+  min-width: 0;
+  width: 100%;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.calls-content h1 {
+  margin: 0 0 32px;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.calls-content h2 {
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  font-size: 27px;
+  line-height: 1.3;
+}
+
+.calls-content h3 {
+  margin: 26px 0 10px;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.calls-content section {
+  margin: 0 0 42px;
+  scroll-margin-top: 24px;
+}
+
+.calls-content ul {
+  margin: 14px 0 24px;
+  padding-left: 25px;
+}
+
+.calls-content li {
+  margin-bottom: 7px;
+}
+
+.calls-content a {
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
+}
+
+.calls-toc {
+  position: sticky;
+  top: 24px;
+}
+
+.calls-toc nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.calls-toc h2 {
+  margin: 0 0 8px;
+  padding: 0 0 10px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.calls-toc a {
+  padding: 9px 0;
+  color: #646b70;
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: normal;
+}
+
+.calls-toc nav {
+  padding-left: 16px;
+  border-left: 1px solid #e4e4e4;
+}
+
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.calls-dates {
+  margin: 0 0 20px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.calls-dates thead th {
+  font-weight: 700;
+  border-bottom: 2px solid #ddd;
+}
+
+.calls-dates td {
+  white-space: nowrap;
+}
+
+.submission-status {
+  padding-left: 16px;
+  border-left: 3px solid #a9bba1;
+  color: #555e64;
+}
+
+@media (max-width: 700px) {
+  .calls-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding-top: 30px;
+    padding-bottom: 50px;
+  }
+
+  .calls-toc {
+    position: static;
+    order: -1;
+    width: 100%;
+  }
+
+  .calls-toc nav {
+    flex-flow: row wrap;
+    gap: 4px 20px;
+    padding: 0 0 18px;
+    border-left: 0;
+    border-bottom: 1px solid #e4e4e4;
+  }
+
+  .calls-toc h2 {
+    width: 100%;
+  }
+
+  .calls-content {
+    font-size: 16px;
+  }
+
+  .calls-content h1 {
+    font-size: 29px;
+  }
+
+  .calls-content h2 {
+    font-size: 24px;
+  }
+
+  .calls-content h3 {
+    font-size: 19px;
+  }
+
+  .calls-toc a {
+    border: 0;
+  }
+}

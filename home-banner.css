@@ -1,0 +1,88 @@
+/* Display the finished artwork in full, without cropping or added text. */
+.banner-image {
+  margin: 0 0 60px;
+}
+
+.banner-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .banner-image {
+    margin-bottom: 40px;
+  }
+}
+
+/* Organizers follow Important Dates in a full-width, two-column row. */
+.home-content {
+  min-width: 0;
+}
+
+.home-organizers h2 {
+  margin-bottom: 28px;
+}
+
+.organizer-logos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.organizer-logos img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.organizer-logos > img {
+  max-width: 420px;
+}
+
+.organizer-association {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+}
+
+.organizer-logos .organizer-logo-square {
+  width: 88px;
+}
+
+.organizer-name {
+  min-width: 0;
+}
+
+.organizer-name p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.organizer-name p[lang="zh-Hant"] {
+  margin-bottom: 8px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .organizer-logos {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+
+  .organizer-association {
+    grid-template-columns: 72px minmax(0, 1fr);
+    max-width: 420px;
+    gap: 16px;
+  }
+
+  .organizer-logos .organizer-logo-square {
+    width: 72px;
+  }
+}

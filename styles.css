@@ -1,0 +1,500 @@
+:root {
+  --text: #33383d;
+  --link: #478db3;
+  --line: #e4e4e4;
+  /* 只改這裡：讓左右空白跟隨螢幕寬度調整，最寬 1400px */
+  --page-width: min(88vw, 1400px);
+  --page-gutter: clamp(18px, 3vw, 48px);
+  --sidebar-width: 200px;
+  --sidebar-gap: 32px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: #fff;
+  font: 18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #488db3;
+  outline-offset: 5px;
+}
+
+.masthead {
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+.nav-wrap {
+  max-width: var(--page-width);
+  padding: 14px var(--page-gutter);
+  margin: auto;
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #24292d;
+  line-height: 1.15;
+  margin-right: auto;
+  flex-shrink: 0;
+}
+
+.site-logo:hover {
+  text-decoration: none;
+}
+
+.site-logo strong {
+  display: block;
+  font-size: 25px;
+  letter-spacing: -1px;
+  font-weight: 850;
+}
+
+.site-logo strong span {
+  color: #488db3;
+  font-style: italic;
+  margin-left: 4px;
+}
+
+.site-logo small {
+  display: block;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: .1px;
+  margin-top: 5px;
+}
+
+.site-logo-text {
+  display: block;
+}
+
+.site-logo-text::after {
+  content: "";
+  display: block;
+  margin-top: 7px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #5b99b9 0 70%, #a8c9dc 70%);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #24292d;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 26px;
+  height: 4px;
+  background: var(--link);
+  margin: 4px 0;
+}
+
+h1 {
+  font-size: 38px;
+  line-height: 1.15;
+  margin: 0 0 32px;
+  letter-spacing: -.7px;
+}
+
+.page-content {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter) 80px;
+  min-height: 420px;
+}
+
+.masthead + main {
+  padding-top: 55px;
+}
+
+section {
+  margin: 0 0 40px;
+}
+
+h2 {
+  font-size: 25px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+  letter-spacing: -.4px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+section + section {
+  margin-top: 38px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  margin: 15px 0 20px;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #ededed;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 400;
+}
+
+th:first-child,
+td:first-child {
+  padding-left: 0;
+}
+
+.news-table th {
+  width: 185px;
+  white-space: nowrap;
+}
+
+.dates-table th {
+  width: 40%;
+}
+
+.note {
+  font-size: 14px;
+  color: #64696e;
+}
+
+footer {
+  background: #f2f3f3;
+  color: #7b8085;
+  border-top: 1px solid #e8e8e8;
+}
+
+.footer-inner {
+  max-width: var(--page-width);
+  margin: auto;
+  padding: 34px var(--page-gutter);
+  font-size: 12px;
+}
+
+.footer-inner p {
+  margin: 0 0 5px;
+}
+
+.skip {
+  position: absolute;
+  left: 20px;
+  top: -100px;
+  background: #fff;
+  padding: 10px;
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 10px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media(max-width:900px) {
+  .nav-wrap {
+    gap: 20px;
+  }
+  nav {
+    gap: 20px;
+  }
+  nav a {
+    font-size: 16px;
+  }
+  .site-logo strong {
+    font-size: 23px;
+  }
+  .page-content {
+    max-width: 100%;
+  }
+}
+
+@media(max-width:700px) {
+  body {
+    font-size: 16px;
+  }
+  .nav-wrap {
+    padding: 12px var(--page-gutter);
+    min-height: 75px;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .site-logo strong {
+    font-size: 22px;
+  }
+  .site-logo small {
+    font-size: 7px;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  nav {
+    display: none;
+    width: 100%;
+    padding: 17px 0 5px;
+  }
+  nav.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  nav a {
+    padding: 9px 0;
+    border-top: 1px solid #eee;
+  }
+  .page-content {
+    padding: 0 var(--page-gutter) 50px;
+  }
+  .masthead + main {
+    padding-top: 36px;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  h2 {
+    font-size: 23px;
+  }
+  .news-table th {
+    width: 120px;
+    white-space: normal;
+  }
+  table {
+    font-size: 14px;
+  }
+  th,
+  td {
+    padding: 9px 7px;
+  }
+  .dates-table th {
+    width: 58%;
+  }
+  .footer-inner {
+    padding: 28px var(--page-gutter);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Compact desktop navigation stays on the same row as the conference logo. */
+.masthead .nav-wrap {
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+
+.masthead .site-logo strong {
+  font-size: 22px;
+}
+
+.masthead .site-logo small {
+  font-size: 7px;
+}
+
+#navigation {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+#navigation a,
+#navigation .nav-disabled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 5px;
+  position: relative;
+  border-radius: 0;
+  background: transparent;
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.5;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+#navigation a:hover,
+#navigation a:focus-visible {
+  color: #244d66;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 1px;
+}
+
+#navigation a[aria-current="page"] {
+  color: #244d66;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+  text-decoration-thickness: 2px;
+}
+
+#navigation .nav-disabled {
+  color: #91979b;
+  cursor: not-allowed;
+}
+
+
+/* Use the menu before the single desktop row becomes crowded. */
+@media (max-width: 1000px) {
+  .masthead .nav-wrap {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .masthead .menu-toggle {
+    display: block;
+  }
+
+  #navigation {
+    display: none;
+    flex: 0 0 100%;
+    padding: 17px 0 5px;
+  }
+
+  #navigation.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  #navigation a,
+  #navigation .nav-disabled {
+    justify-content: flex-start;
+    padding: 11px 12px;
+    border-top: 1px solid #eee;
+    border-radius: 0;
+    font-size: 16px;
+  }
+}
+
+/* Keep the website update date next to the copyright on wide screens. */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 20px;
+  row-gap: 4px;
+}
+
+.footer-updated {
+  white-space: nowrap;
+}
+
+
+/* 當 JS 偵測到空間不足（快撞到 Logo）時，強制切換為漢堡選單 */
+.masthead.is-collapsed .nav-wrap {
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.masthead.is-collapsed .menu-toggle {
+  display: block;
+}
+
+.masthead.is-collapsed #navigation {
+  display: none;
+  flex: 0 0 100%;
+  padding: 17px 0 5px;
+}
+
+.masthead.is-collapsed #navigation.open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.masthead.is-collapsed #navigation a,
+.masthead.is-collapsed #navigation .nav-disabled {
+  justify-content: flex-start;
+  padding: 11px 12px;
+  border-top: 1px solid #eee;
+  border-radius: 0;
+  font-size: 16px;
+}
+
+
+/* Real separator elements remain visible between every desktop item. */
+#navigation .nav-separator {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: #9aa5ad;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.masthead.is-collapsed #navigation .nav-separator {
+  display: none;
+}
+
+@media (max-width: 1000px) {
+  #navigation .nav-separator {
+    display: none;
+  }
+}
